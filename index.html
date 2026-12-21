@@ -14,7 +14,7 @@
 body{margin:0;background:#24151b;color:var(--ink);font-family:"DM Sans",sans-serif}
 .site{width:min(100%,460px);margin:auto;background:#fffafd;min-height:100vh;overflow:hidden;box-shadow:0 0 70px #0005}
 .hero{text-align:center;padding:22px 23px 30px;background:linear-gradient(#fff8fb,#ffeaf1)}
-.top{display:flex;justify-content:space-between;color:var(--deep);font-size:9px;letter-spacing:2px;font-weight:700}
+.top{display:flex;justify-content:center;align-items:center;text-align:center;color:var(--deep);font-size:11px;letter-spacing:2px;font-weight:700}
 .eyebrow{font-size:9px;letter-spacing:2px;color:var(--pink);font-weight:700;margin:30px 0 10px}
 .hero h1,h2{font-family:"Playfair Display",serif}
 .hero h1{font-size:43px;line-height:1.05;color:var(--deep);margin:0}
@@ -73,13 +73,36 @@ button{border:0;border-radius:30px;background:#bd5b7a;color:white;padding:11px 1
 .surprise button{background:white;color:var(--deep)}#surpriseText{min-height:20px;font:italic 14px "Playfair Display"}
 footer{text-align:center;padding:25px;background:#fff8fb;color:var(--deep);font-size:9px;letter-spacing:2px}
 footer small{display:block;letter-spacing:0;margin-top:8px;color:var(--muted)}
+
+/* Yılbaşı ağacı */
+.tree-section{background:linear-gradient(180deg,#f2fff7,#fffafd);padding:30px 20px 38px;text-align:center}
+.tree-wrap{position:relative;width:100%;max-width:300px;margin:18px auto 12px;padding:12px;background:#ffffff;border-radius:20px;box-shadow:0 8px 25px #315b4520}
+.tree{position:relative;width:210px;height:270px;margin:0 auto}
+.tree-star{font-size:30px;color:#e5ad36;line-height:1.2;text-shadow:0 2px 8px #f8d77a}
+.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #176b48;filter:drop-shadow(0 3px 1px #0c4a32)}
+.tree-layer.one{top:35px;--w:48px;--h:75px}
+.tree-layer.two{top:75px;--w:72px;--h:95px}
+.tree-layer.three{top:125px;--w:98px;--h:110px}
+.tree-trunk{position:absolute;left:calc(50% - 13px);bottom:4px;width:26px;height:38px;background:#895638;border-radius:4px}
+.tree-ornament{position:absolute;z-index:2;width:17px;height:17px;border-radius:50%;border:2px solid #fff9;box-shadow:0 2px 5px #173b2b66;pointer-events:none}.tree{touch-action:none}.tree-controls button{touch-action:none;user-select:none;cursor:grab}.tree-controls button:active{cursor:grabbing}.tree-drag-preview{position:fixed;z-index:9999;width:19px;height:19px;border-radius:50%;border:2px solid #fff9;box-shadow:0 3px 9px #0005;pointer-events:none;transform:translate(-50%,-50%)}
+.tree-ornament.gold{background:#f2c14e}.tree-ornament.red{background:#d94b60}.tree-ornament.blue{background:#75bce8}.tree-ornament.pink{background:#f18caf}
+.tree-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px}
+.tree-controls button{padding:9px 12px;background:#176b48;font-size:10px}
+.tree-hint{font-size:10px;color:#668274;line-height:1.6}
+.letter-section{padding:30px 23px 38px;background:#fff4f7;text-align:center}
+.letter-lock{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 20px #bd6b8420;margin-top:16px}
+.letter-lock input{width:100%;padding:12px;border:1px solid #efcbd7;border-radius:10px;margin:8px 0 10px;font:14px "DM Sans";text-align:center;letter-spacing:3px;color:var(--ink)}
+.letter-content{display:none;text-align:left;background:#fff;border-radius:15px;padding:20px;margin-top:14px;font:14px/1.9 "Playfair Display";color:#765263;white-space:pre-line}
+.letter-content h3{text-align:center;color:var(--deep);font-size:22px}
+.map-frame{width:100%;height:290px;border:0;border-radius:14px;display:block;margin-top:14px}
+
 @media(max-width:360px){.counter{gap:5px}.counter div{min-width:62px;padding:10px 5px}.counter strong{font-size:22px}.music audio{width:125px}}
 </style>
 </head>
 <body>
 <main class="site">
 <header class="hero" id="baslangic">
-  <div class="top"><span>♡ EYLÜL & YİĞİT ♡</span><span id="dateNow"></span></div>
+  <div class="top"><span>♡ EYLÜL &amp; YİĞİT ♡</span></div>
   <p class="eyebrow">BİRİKTİRDİĞİMİZ GÜZEL ŞEYLER</p>
   <h1>Bizim<br><em>Başlangıcımız</em></h1>
   <p class="intro">Bazı hikâyeler bir gülümsemeyle başlar.<br>Bizimki de en sevdiğim hikâye oldu.</p>
@@ -98,12 +121,67 @@ footer small{display:block;letter-spacing:0;margin-top:8px;color:var(--muted)}
 <section class="messages" id="mesaj"><p class="eyebrow">KALBİMDEN SANA</p><h2>Mesaj Defteri</h2><div class="note"><p>“Bazen doğru kelimeleri bulmak zor. Ama bilmeni istediğim bir şey var: Sen benim için değerlisin.”</p><span>— Yiğit</span></div>
   <form id="messageForm"><label for="visitorMessage">Sen de buraya bir not bırak ♡</label><textarea id="visitorMessage" placeholder="İçinden geçenleri yaz..." required></textarea><button type="submit">Notu bırak ♥</button></form><div id="messageList"></div>
 </section>
-<section class="section"><p class="eyebrow">BİR SONRAKİ GÜZEL ANIYA</p><h2>Buluşma Noktamız</h2><div class="map"><div class="pin">♥</div><b>Birlikte olmak istediğimiz her yer</b><p>En güzel yer, birlikte olduğumuz yer.</p></div></section>
+<section class="section"><p class="eyebrow">BİR SONRAKİ GÜZEL ANIYA</p><h2>Buluşma Noktamız</h2><div class="map"><div class="pin">♥</div><b>İBB Florya Atatürk Ormanı</b><p>Bir sonraki güzel anımızın buluşma noktası. ♡</p>
+    <iframe class="map-frame" title="Buluşma noktamız haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=40.977958%2C28.786666&z=16&output=embed"></iframe>
+  </div></section>
 <section class="section" style="background:#fff4f7"><p class="eyebrow">SADECE BİZE AİT</p><h2>Özel Albümler</h2>
   <div class="tabs"><button class="active" data-filter="all">Tümü</button><button data-filter="1">Biz</button><button data-filter="2">Güzel anlar</button></div>
   <div class="album"><img id="albumImage" src="images/ani-2.webp" alt="Özel albüm"><div><small>♡ BİZİM ALBÜMÜMÜZ</small><h3>Biriktirdiğimiz her şey</h3><p>Bu albümün en güzel tarafı, içinde senin olman.</p></div></div>
 </section>
-<section class="surprise"><p class="eyebrow">KÜÇÜK BİR SÜRPRİZ</p><h2>Biz & Biz</h2><p>Birlikte olduğumuz süre</p>
+
+<section class="tree-section" id="yilbasi">
+  <p class="eyebrow">BİRLİKTE SÜSLEYELİM</p>
+  <h2 style="font-family:'Playfair Display',serif;color:var(--deep);font-size:31px;margin:0 0 8px">Bizim Yılbaşı Ağacımız 🎄</h2>
+  <p class="desc">Aşağıdaki süsleri parmağınla veya farenle tutup ağacın istediğin yerine sürükle. ♡</p>
+  <div class="tree-wrap">
+    <div class="tree">
+      <div class="tree-star">★</div>
+      <div class="tree-layer one"></div><div class="tree-layer two"></div><div class="tree-layer three"></div>
+      <div class="tree-trunk"></div>
+      <div id="ornaments"></div>
+    </div>
+    <div class="tree-controls">
+      <button type="button" data-ornament="gold">✨ Altın süs</button>
+      <button type="button" data-ornament="red">❤️ Kırmızı süs</button>
+      <button type="button" data-ornament="blue">💙 Mavi süs</button>
+      <button type="button" data-ornament="pink">💗 Pembe süs</button>
+      <button type="button" id="clearTree" style="background:#987d87">Ağacı temizle</button>
+    </div>
+  </div>
+  <p class="tree-hint">Süslemelerin yerleşimi bu tarayıcıda saklanır. Birlikte aynı süsleri görmek için aynı cihazdaki tarayıcıyı kullanın. ♡</p>
+</section>
+
+<section class="letter-section" id="ozur">
+  <p class="eyebrow">SANA SÖYLEMEK İSTEDİĞİM BİR ŞEY VAR</p>
+  <h2 style="font-family:'Playfair Display',serif;color:var(--deep);font-size:31px;margin:0 0 8px">Özür Mektubum</h2>
+  <p class="desc">Bu mektup yalnızca iki küçük şifreyle açılıyor. ♡</p>
+  <div class="letter-lock" id="letterLock">
+    <label for="letterPassword">İlk şifre</label>
+    <input id="letterPassword" type="password" inputmode="numeric" placeholder="İlk şifreyi gir" autocomplete="off">
+    <button type="button" id="firstPasswordBtn">Devam et</button>
+    <div id="secondPasswordArea" style="display:none;margin-top:15px">
+      <label for="secondPassword">İkinci şifre</label>
+      <input id="secondPassword" type="password" placeholder="İkinci şifreyi gir" autocomplete="off">
+      <button type="button" id="openLetterBtn">Mektubu aç ♡</button>
+    </div>
+    <p id="passwordMessage" style="font-size:10px;color:var(--deep);margin:10px 0 0" aria-live="polite"></p>
+  </div>
+  <article class="letter-content" id="letterContent">
+    <h3>Eylül'e ♡</h3>
+    Bu zamana kadar yaptıklarım, söylediklerim ya da bazen söylemeyip içimde tuttuklarım seni kırdıysa, bunun için gerçekten özür dilerim.
+
+    Her zaman doğru davranamadığımı biliyorum. Bazen düşünmeden konuşmuş, bazen seni yeterince dinleyememiş ya da hissettiklerini anlamakta geç kalmış olabilirim. Bunların hiçbirini bahane etmek istemiyorum. Seni üzdüğüm anların sorumluluğunu alıyorum.
+
+    Benim için önemli olan yalnızca güzel günler geçirmek değil; zorlandığımız zamanlarda da birbirimizi anlamaya çalışabilmek. Bundan sonra seni daha dikkatli dinlemek, hislerine daha çok özen göstermek ve hatalarımı yalnızca sözlerimle değil davranışlarımla da telafi etmek istiyorum.
+
+    Senden hemen her şeyi unutmanı beklemiyorum. Sadece içtenlikle özür dilediğimi ve daha iyisini yapmak istediğimi bilmeni istiyorum. Seninle paylaştığımız güzel anlar benim için çok kıymetli. Birlikte daha güzel anılar biriktirebilmek için elimden geleni yapacağım.
+
+    İyi ki hayatımdasın.
+    — Yiğit
+  </article>
+</section>
+
+<section class="surprise"><p class="eyebrow">KÜÇÜK BİR SÜRPRİZ</p><h2>Yiğit &amp; Eylül</h2><p>Birlikte olduğumuz süre</p>
   <div class="counter"><div><strong id="days">0</strong><small>GÜN</small></div><div><strong id="hours">00</strong><small>SAAT</small></div><div><strong id="minutes">00</strong><small>DAKİKA</small></div><div><strong id="seconds">00</strong><small>SANİYE</small></div></div>
   <div class="sub">Hikâyemizin en güzel kısmı, henüz yazılmamış olanlar. ♡</div><button id="surpriseBtn">Bana bir şey söyle ♡</button><p id="surpriseText"></p>
 </section>
@@ -137,7 +215,6 @@ function updateCounter() {
   $("minutes").textContent = String(minutes).padStart(2, "0");
   $("seconds").textContent = String(seconds).padStart(2, "0");
 }
-$("dateNow").textContent = new Intl.DateTimeFormat("tr-TR", {day:"2-digit", month:"long"}).format(new Date());
 renderGallery();
 updateCounter();
 setInterval(updateCounter, 1000);
@@ -172,6 +249,86 @@ document.querySelectorAll("[data-filter]").forEach(button => {
     $("albumImage").src = photos[index] || photos[0];
   });
 });
+
+// Süsleri fareyle veya dokunarak ağacın istenen yerine sürükleme
+const ornaments = $("ornaments");
+const tree = document.querySelector(".tree");
+const TREE_STORAGE_KEY = "eylulYigitTreeOrnaments";
+let savedOrnaments = [];
+try { savedOrnaments = JSON.parse(localStorage.getItem(TREE_STORAGE_KEY) || "[]"); } catch (_) { savedOrnaments = []; }
+function paintOrnament(data) {
+  const item = document.createElement("span");
+  item.className = "tree-ornament " + data.color;
+  item.style.left = data.x + "px";
+  item.style.top = data.y + "px";
+  ornaments.appendChild(item);
+}
+function saveOrnaments() {
+  localStorage.setItem(TREE_STORAGE_KEY, JSON.stringify(savedOrnaments));
+}
+savedOrnaments.forEach(paintOrnament);
+let activeDrag = null;
+document.querySelectorAll("[data-ornament]").forEach(button => {
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    const color = button.dataset.ornament;
+    const preview = document.createElement("span");
+    preview.className = "tree-drag-preview tree-ornament " + color;
+    preview.style.backgroundColor = ({gold:"#f2c14e",red:"#d94b60",blue:"#75bce8",pink:"#f18caf"})[color];
+    preview.style.left = event.clientX + "px";
+    preview.style.top = event.clientY + "px";
+    document.body.appendChild(preview);
+    activeDrag = { color, preview, pointerId: event.pointerId };
+    button.setPointerCapture?.(event.pointerId);
+  });
+});
+document.addEventListener("pointermove", event => {
+  if (!activeDrag) return;
+  activeDrag.preview.style.left = event.clientX + "px";
+  activeDrag.preview.style.top = event.clientY + "px";
+});
+document.addEventListener("pointerup", event => {
+  if (!activeDrag) return;
+  const rect = tree.getBoundingClientRect();
+  if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) {
+    const x = Math.max(0, Math.min(rect.width - 17, event.clientX - rect.left - 8));
+    const y = Math.max(0, Math.min(rect.height - 17, event.clientY - rect.top - 8));
+    const ornament = { color: activeDrag.color, x: Math.round(x), y: Math.round(y) };
+    savedOrnaments.push(ornament);
+    paintOrnament(ornament);
+    saveOrnaments();
+  }
+  activeDrag.preview.remove();
+  activeDrag = null;
+});
+document.addEventListener("pointercancel", () => {
+  if (activeDrag) activeDrag.preview.remove();
+  activeDrag = null;
+});
+$("clearTree").addEventListener("click", () => {
+  ornaments.innerHTML = "";
+  savedOrnaments = [];
+  saveOrnaments();
+});
+
+// Mektup iki aşamalı şifreyle açılır
+$("firstPasswordBtn").addEventListener("click", () => {
+  if ($("letterPassword").value === "04052026") {
+    $("secondPasswordArea").style.display = "block";
+    $("passwordMessage").textContent = "İlk şifre doğru. Şimdi ikinci şifreyi gir. ♡";
+  } else {
+    $("passwordMessage").textContent = "İlk şifre doğru değil, tekrar dene.";
+  }
+});
+$("openLetterBtn").addEventListener("click", () => {
+  if ($("secondPassword").value.trim().toLowerCase() === "it") {
+    $("letterContent").style.display = "block";
+    $("letterLock").style.display = "none";
+  } else {
+    $("passwordMessage").textContent = "İkinci şifre doğru değil, tekrar dene.";
+  }
+});
+
 </script>
 </body>
 </html>
